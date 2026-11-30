@@ -45,7 +45,8 @@ def main():
         F, R, cls = data[r]; ax = fig.add_subplot(gs[k // 3, k % 3], projection=PROJ); ax.set_global(); ax.gridlines(lw=0.15, ls="--", color="0.85")
         if "--no-coast" not in sys.argv: ax.coastlines(lw=0.3, color="0.4", zorder=6)
         GLO, GLA, Z = gridfield(F["lat"], F["lon"], F["P_M2"], 0.6 * r, r); pc = ax.pcolormesh(GLO, GLA, Z, cmap="YlOrRd", vmin=0, vmax=1, shading="auto", transform=PC, zorder=3, rasterized=True)
-        ax.scatter(F["lon"], F["lat"], s=0.4, c="k", alpha=0.25, lw=0, transform=PC, zorder=7); add_paleo_trenches(ax, lw=0.35, zorder=6.5); add_trenches(ax, lw=0.6, color="0.1"); ax.set_title(f"{'a   ' if k == 0 else ''}{r:g}° ({len(F)} caps): M2 in {np.mean(cls == 2) * 100:.0f}%", loc="left", fontweight="bold" if k == 0 else "normal", fontsize=8)
+        ax.scatter(F["lon"], F["lat"], s=0.4, c="k", alpha=0.25, lw=0, transform=PC, zorder=7); add_paleo_trenches(ax, lw=0.35, zorder=6.5); add_trenches(ax, lw=0.6, color="0.1"); ax.set_title(f"{'      ' if k == 0 else ''}{r:g}° ({len(F)} caps): M2 in {np.mean(cls == 2) * 100:.0f}%", loc="left", fontsize=8)
+        if k == 0: ax.text(0, 1.02, "a", transform=ax.transAxes, fontweight="bold", fontsize=8, va="bottom", ha="left")
     cax = fig.add_axes([0.36, 0.53, 0.28, 0.013]); cb = fig.colorbar(pc, cax=cax, orientation="horizontal"); cb.set_label("P(M2): compositional layering required", labelpad=2); cb.ax.tick_params(labelsize=7, length=2)
     # (b) class fractions vs radius
     rs = CFG["radii"]
