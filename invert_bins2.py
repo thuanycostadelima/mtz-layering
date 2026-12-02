@@ -25,6 +25,7 @@ from scipy.ndimage import uniform_filter1d
 TW = (-300.0, -110.0); DT = 1.0
 TAUS = np.arange(-12, 13, 1)
 T2MIN = 1400
+NO_EQUAL_T = False
 FMAX = 0.6
 
 
@@ -47,6 +48,8 @@ def load_lib(files):
             p = parse(str(nm))
             if p is None or p["f1"] > FMAX or p["f2"] > FMAX or not (1300 <= p["T1"] <= 2000) or not (T2MIN <= p["T2"] <= 2000):
                 continue
+            if NO_EQUAL_T and p["cls"] == "M1" and p["T1"] == p["T2"]:
+                continue   # spliced models with f1 = f2 and T1 = T2 are uniform profiles, not thermal layering
             names.append(str(nm)); S.append(s.astype(np.float32)); meta.append(p)
         tg, dist = z["t"], z["dist"]
     return names, np.array(S), meta, tg, dist
@@ -139,16 +142,17 @@ def main():
     ap.add_argument("--amp-range", type=float, nargs=2, default=(0.3, 3.0), help="bounds of the free amplitude factor")
     ap.add_argument("--marginal", action="store_true", help="marginalise the amplitude factor (flat prior on --amp-range, analytic) and the time shift (flat prior on ±tau-max) instead of maximising them")
     ap.add_argument("--corr-noise", default=None, help="npz with the noise autocorrelation R(lag) (from noise_corr.py); likelihood uses the full covariance diag(s) R diag(s)")
+    ap.add_argument("--no-equal-t", action="store_true", help="drop the M1 models with T1 = T2 (uniform profiles joined to themselves at 523 km)")
     ap.add_argument("--exclude", nargs="+", default=None, help="drop library models whose name contains any of these strings (e.g. w40 to keep only sharp interfaces)")
     ap.add_argument("--noise-fit", action="store_true",
                     help="per-bin noise inflation: if the best model of all classes has reduced chi2 > 1, scale sigma by sqrt(chi2) so that it equals 1 (never deflate)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    global TW, TAUS, T2MIN, FMAX
+    global TW, TAUS, T2MIN, FMAX, NO_EQUAL_T
     if a.window: TW = tuple(a.window)
     TAUS = np.arange(-a.tau_max, a.tau_max + 1, 1)
 
-    T2MIN = a.t2min; FMAX = a.fmax
+    T2MIN = a.t2min; FMAX = a.fmax; NO_EQUAL_T = a.no_equal_t
     names, S, meta, tg, dist = load_lib(a.lib)
     if a.exclude:
         keep = [i for i, n in enumerate(names) if not any(x in n for x in a.exclude)]; names = [names[i] for i in keep]; S = S[keep]; meta = [meta[i] for i in keep]
