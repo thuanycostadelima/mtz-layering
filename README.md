@@ -1,8 +1,8 @@
 # mtz-layering — compositional layering of the mantle transition zone from SS-precursor waveforms
 
-Code for *A basalt-enriched transition zone below 520 km from SS precursors* (Costa de Lima, Waszek, Tkalčić, Tauzin & Ballmer). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
+Code for *A regionally basalt-enriched lower transition zone from SS precursor waveforms* (Costa de Lima, Waszek, Tkalčić, Tauzin & Ballmer). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
 
-The stacked cross-sections, record lists, model library and per-cap results are deposited at Zenodo (DOI in the paper); this repository holds the code only.
+The stacked cross-sections, record lists, model library and per-cap results will be deposited at Zenodo on publication (DOI in the paper); this repository holds the code and the result tables.
 
 ## Requirements
 
@@ -77,31 +77,48 @@ bash code/run_v7.sh noise          # first-pass inversion and residual autocorre
 
 ```
 bash code/run_v7.sh invert 10      # invert_bins2.py: evidence of M0, M1, M2 for every cap, correlated noise, marginal A and τ
-bash code/run_v7.sh recovery       # recovery tests at a fixed noise level (Supplementary Fig. 6a)
+bash code/run_v7.sh recovery       # recovery tests at a fixed noise level (Supplementary Fig. 4a)
 bash code/recovery_obsnoise.sh     # recovery tests at each cap's own noise level, with the comparison by record count
 bash code/run_v7.sh variants       # sensitivity variants, fit-window tests, mismatch recovery tests and sensitivity_v7.csv (Supplementary Table 1);
                                    #   also misfit_by_window.py (where the M2 improvement sits), pulse_widths.py (observed vs synthetic pulse widths),
-                                   #   round3.sh, round4.sh and round5.sh (660 timing, cold lower layer, amplitude mismatch, matched grids, chi2 by record count, block bootstrap, pulse widths by class, 660 degraded in cold caps only)
+                                   #   round4.sh, round5.sh and round6.sh (cold lower layer, amplitude mismatch, chi2 by record count, block bootstrap, pulse widths by class, 660 degraded in cold caps only, M1 without the T1 = T2 models)
 bash code/run_v7.sh pp             # PP calibration stacks and filter (Fig. 2f)
-bash code/run_v7.sh picks          # arrival picks (Supplementary Figs. 4, 9)
+bash code/run_v7.sh picks          # arrival picks (Supplementary Figs. 1, 2)
 bash code/run_v7.sh export         # v7_SS<r>_results.csv and v7_SS<r>_fields.csv
 ```
 
 `bash code/run_v7.sh all` runs steps 3–4 for every radius in order (several hours; resumable).
 
-The inversion script `invert_bins2.py` takes, for one radius, the observed stacks, the record lists, the library files (`--lib`), the mechanism filters (`--mech`), the noise covariance (`--corr-noise`) and writes one JSON per cap with the log-evidence of each class, the Bayes factors, posterior means and the best model. Options used in the paper: `--noise-fit` (per-cap σ inflation), `--marginal` (marginalised A and τ), `--synthetic <model> --amp 0.6 --noise 0.004` (recovery tests), `--dT-prior`, `--no-geometry`, `--exclude`, `--window` (sensitivity variants), `--noise-obs`, `--syn-660`, `--syn-410`, `--syn-410-narrow`, `--syn-660-narrow`, `--syn-410-amp`, `--syn-660-amp` (recovery tests at the observed noise level and with a mismatched discontinuity), `--t2min` (lower-layer temperature floor), `--clapeyron` (660 depth moving with the lower-layer temperature), `--fmax` (basalt-fraction range) and `--syn-caps` (perturbation restricted to a list of caps).
+The inversion script `invert_bins2.py` takes, for one radius, the observed stacks, the record lists, the library files (`--lib`), the mechanism filters (`--mech`), the noise covariance (`--corr-noise`) and writes one JSON per cap with the log-evidence of each class, the Bayes factors, posterior means and the best model. Options used in the paper: `--noise-fit` (per-cap σ inflation), `--marginal` (marginalised A and τ), `--synthetic <model> --amp 0.6 --noise 0.004` (recovery tests), `--dT-prior`, `--no-geometry`, `--exclude`, `--window` (sensitivity variants), `--noise-obs`, `--syn-660`, `--syn-410`, `--syn-410-narrow`, `--syn-660-narrow`, `--syn-410-amp`, `--syn-660-amp` (recovery tests at the observed noise level and with a mismatched discontinuity), `--t2min` (lower-layer temperature floor), `--clapeyron` (660 depth moving with the lower-layer temperature), `--fmax` (basalt-fraction range), `--syn-caps` (perturbation restricted to a list of caps) and `--no-equal-t` (M1 without the T1 = T2 models).
 
 ### 5. Figures
 
 ```
-python code/fig1.py ... code/fig6.py          # main figures (fig1, fig4, fig5 need cartopy); fig1.py --suppl for Supplementary Fig. 1; fig4.py --m1 for Supplementary Fig. 12
-python code/figS.py all                       # Supplementary Figs. 2-4
-python code/suppfigs.py all                   # Supplementary Figs. 5-9 and the full fit gallery (S11)
+python code/fig1.py ... code/fig6.py          # main figures (fig1, fig4, fig5 need cartopy); fig1.py --suppl for Supplementary Fig. 8; fig4.py --m1 for Supplementary Fig. 6
+python code/figS.py all                       # Supplementary Figs. 11, 10 and 1 (scripts' S2, S3, S4; see the table below)
+python code/suppfigs.py all                   # Supplementary Figs. 9, 4, 5, 2 and the full fit gallery (Supplementary Fig. 3)
 python code/plot_all_fits.py inv_v7_SS10 crosssections_2024_SNR/SS/10deg_caps crosssections_2024_SNR/SSinputs/10deg_caps figs/figS11.pdf \
        --lib lib_shift_0.npz lib_shift_1.npz lib_shift_2.npz lib_shift_3.npz lib_shift50_0.npz --mech mech_filters_SS10_v7.npz --subset 10
-python code/subduction_history.py v7_SS10_fields.csv figs/figS10_subd.csv figs/figS10_subd   # Supplementary Fig. 10 (pygmt env)
+python code/subduction_history.py v7_SS10_fields.csv figs/figS10_subd.csv figs/figS10_subd   # Supplementary Fig. 7 (pygmt env)
 python code/make_trenches.py                                                                 # present-day and 20–200 Ma trench lines (gplately)
 ```
+
+The supplementary figures were renumbered after the scripts were written; the scripts and their output files keep the original numbers. Correspondence (script → paper):
+
+| script | paper | content |
+| --- | --- | --- |
+| figS1 (`fig1.py --suppl`) | Supplementary Fig. 8 | data coverage at every cap radius |
+| figS2 (`figS.py`) | Supplementary Fig. 11 | shear-velocity profiles of the model library |
+| figS3 (`figS.py`) | Supplementary Fig. 10 | synthetic catalogue |
+| figS4 (`figS.py`, `suppfigs.py figS4_picks`) | Supplementary Fig. 1 | sensitivity of arrival picking |
+| figS5 (`suppfigs.py`) | Supplementary Fig. 9 | validation of the 50 K interpolation |
+| figS6 (`suppfigs.py`) | Supplementary Fig. 4 | recovery tests, filter independence, timing |
+| figS7 (`suppfigs.py`) | Supplementary Table 1 | sensitivity of the classification (as a figure) |
+| figS8 (`suppfigs.py`) | Supplementary Fig. 5 | spatial coherence |
+| figS9 (`suppfigs.py`) | Supplementary Fig. 2 | PP precursors |
+| figS10 (`subduction_history.py`) | Supplementary Fig. 7 | layering and subduction history |
+| figS11 (`suppfigs.py`, `plot_all_fits.py`) | Supplementary Fig. 3 | data and best-fitting models (gallery) |
+| figS12 (`fig4.py --m1`) | Supplementary Fig. 6 | the thermal-layering class |
 
 `plot_all_fits.py` without `--subset` writes the fits of every cap (10 per page); run it for each `inv_v7_SS<r>` for the deposited gallery. `maps.py` draws a four-panel diagnostic map of any results CSV. In the code a "bin" is what the paper calls a cap.
 
@@ -113,4 +130,4 @@ python code/make_trenches.py                                                    
 
 ## Citation
 
-Costa de Lima, T., Waszek, L., Tkalčić, H., Tauzin, B. & Ballmer, M. D. A basalt-enriched transition zone below 520 km from SS precursors. (in review).
+Costa de Lima, T., Waszek, L., Tkalčić, H., Tauzin, B. & Ballmer, M. D. A regionally basalt-enriched lower transition zone from SS precursor waveforms. (in review).

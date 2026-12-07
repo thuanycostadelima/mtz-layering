@@ -38,3 +38,4 @@ both of the above,525,69,17,15,100,0.79,77
 "recovery, uniform model, 410 x 0.8 and 660 x 1.2",525,88,0,12,0,0.15,72
 "recovery, uniform model, 660 broadened 3 s and x 0.8 in the coldest half of caps",525,91,0,9,96,0.15,72
 "recovery, uniform model, 660 broadened 6 s and x 0.8 in the coldest half of caps",525,79,1,21,98,0.18,68
+M1 without the equal-temperature models,525,69,15,16,100,1.00,96
