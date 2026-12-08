@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below (and this repository)."
+type: software
+title: "mtz-layering: compositional layering of the mantle transition zone from SS-precursor waveforms"
+authors:
+  - family-names: Costa de Lima
+    given-names: Thuany
+    orcid: "https://orcid.org/0000-0003-4579-621X"
+    affiliation: "Research School of Earth Sciences, The Australian National University"
+repository-code: "https://github.com/thuanycostadelima/mtz-layering"
+license: MIT
+version: "1.0"
+date-released: "2026-12-09"
+preferred-citation:
+  type: article
+  title: "A regionally basalt-enriched lower transition zone from SS precursor waveforms"
+  authors:
+    - family-names: Costa de Lima
+      given-names: Thuany
+    - family-names: Waszek
+      given-names: Lauren
+    - family-names: Tkalčić
+      given-names: Hrvoje
+    - family-names: Ballmer
+      given-names: Maxim D.
+    - family-names: Tauzin
+      given-names: Benoit
+  year: 2026
+  journal: "preprint (in review)"
+  notes: "Preprint DOI to be added."

@@ -1,6 +1,6 @@
 # mtz-layering — compositional layering of the mantle transition zone from SS-precursor waveforms
 
-Code for *A regionally basalt-enriched lower transition zone from SS precursor waveforms* (Costa de Lima, Waszek, Tkalčić, Tauzin & Ballmer). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
+Code for *A regionally basalt-enriched lower transition zone from SS precursor waveforms* (Costa de Lima, Waszek, Tkalčić, Ballmer & Tauzin). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
 
 The stacked cross-sections, record lists, model library and per-cap results will be deposited at Zenodo on publication (DOI in the paper); this repository holds the code and the result tables.
 
@@ -130,4 +130,8 @@ The supplementary figures were renumbered after the scripts were written; the sc
 
 ## Citation
 
-Costa de Lima, T., Waszek, L., Tkalčić, H., Tauzin, B. & Ballmer, M. D. A regionally basalt-enriched lower transition zone from SS precursor waveforms. (in review).
+If you use this code or the result tables, please cite the paper:
+
+Costa de Lima, T., Waszek, L., Tkalčić, H., Ballmer, M. D. & Tauzin, B. A regionally basalt-enriched lower transition zone from SS precursor waveforms. Preprint (2026), in review. [DOI to be added]
+
+and this repository (see `CITATION.cff`; GitHub's "Cite this repository" button gives BibTeX). The code is released under the MIT License. The data set, the model library and the per-cap results will be deposited at Zenodo on publication.
