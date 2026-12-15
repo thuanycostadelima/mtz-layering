@@ -1,5 +1,5 @@
 #!/bin/bash
-# Third round of tests: 660 timing as a nuisance, 410/660 amplitude mismatch, matched grids across classes.
+# Sensitivity tests, part 2 (Supplementary Table 1 rows 24-32; Methods, Discontinuity mismatch, 660 topography, Timing): library 660 shifts, 410/660 amplitude mismatch, matched grids across classes; also prints the noise autocorrelation R(k) and N_eff.
 set -e
 X=crosssections_2024_SNR/SS/10deg_caps; I=crosssections_2024_SNR/SSinputs/10deg_caps
 LIB="lib_shift_0.npz lib_shift_1.npz lib_shift_2.npz lib_shift_3.npz lib_shift50_0.npz"
