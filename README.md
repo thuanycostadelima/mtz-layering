@@ -1,8 +1,19 @@
 # mtz-layering — compositional layering of the mantle transition zone from SS-precursor waveforms
 
-Code for *A regionally basalt-enriched lower transition zone from SS precursor waveforms* (Costa de Lima, Waszek, Tkalčić, Ballmer & Tauzin). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
+Code for *Basalt enrichment with depth in a regionally layered mantle transition zone from SS precursors* (Costa de Lima, Waszek, Tkalčić, Ballmer & Tauzin, in review). It builds a library of synthetic SS-precursor stacks from thermodynamic velocity profiles, reproduces the stacking geometry and source mechanisms of every observed cap, and compares three classes of transition-zone structure (uniform, thermally layered, thermochemically layered) by Bayesian evidence.
 
-The stacked cross-sections, record lists, model library and per-cap results will be deposited at Zenodo on publication (DOI in the paper); this repository holds the code and the result tables.
+This repository holds the code, the result tables (`tables/`), the fits of every cap at every radius (`gallery/`) and a two-cap example (`example/`). The stacked cross-sections, record lists, model library and per-cap results will be deposited at Zenodo on publication (DOI in the paper).
+
+## Quick start: two caps
+
+`example/data/` holds everything for two 10° caps except the model library: the observed stacks, the record lists, the caps' source-mechanism filters, the noise autocorrelation and the PREM time–depth table. The library (`lib_shift_0..3.npz`, `lib_shift50_0.npz`, about 100 MB) comes from the Zenodo deposit. With it in a directory `LIBDIR`:
+
+```
+conda env create -f code/environment.yml && conda activate mtz520
+bash code/example/run_example.sh LIBDIR
+```
+
+This inverts the two caps (about a minute), prints their Bayes factors and class probabilities, and writes `example_out/fits.pdf` with the data against the best model of each class — the same plot as `gallery/fits_SS10.pdf` for those caps. One cap requires compositional layering (M2), the other is fitted by a uniform transition zone (M0), as in Fig. 3 of the paper. `make_example.py` is the script that extracted them from the full data set.
 
 ## Requirements
 
@@ -19,6 +30,7 @@ mtzsyn/
   code/                                                       this repository
   tables/ (in the repository)                                 v7_SS<r>_results.csv, v7_SS<r>_fields.csv, sensitivity_v7.csv, picks_*_v7.csv, figS10_subd*.csv
   gallery/ (in the repository)                                fits_SS<r>.pdf: data and best-fitting model of each class for every cap at every radius (plot_all_fits.py)
+  example/ (in the repository)                                two-cap example: data/ and run_example.sh (see Quick start)
   crosssections_2024_SNR/SS/<r>deg_caps/<lat>_<lon>.txt      observed stacks: t, slowness, amplitude, bootstrap σ
   crosssections_2024_SNR/SSinputs/<r>deg_caps/<lat>_<lon>.txt  records of each cap: id, event, station, distance, bounce point, SNR weight
   crosssections_2024_SNR/PP/, PPinputs/                      the same for PP
@@ -79,9 +91,9 @@ bash code/run_v7.sh noise          # first-pass inversion and residual autocorre
 bash code/run_v7.sh invert 10      # invert_bins2.py: evidence of M0, M1, M2 for every cap, correlated noise, marginal A and τ
 bash code/run_v7.sh recovery       # recovery tests at a fixed noise level (Supplementary Fig. 4a)
 bash code/recovery_obsnoise.sh     # recovery tests at each cap's own noise level, with the comparison by record count
-bash code/run_v7.sh variants       # sensitivity variants, fit-window tests, mismatch recovery tests and sensitivity_v7.csv (Supplementary Table 1);
-                                   #   also misfit_by_window.py (where the M2 improvement sits), pulse_widths.py (observed vs synthetic pulse widths),
-                                   #   round4.sh, round5.sh and round6.sh (cold lower layer, amplitude mismatch, chi2 by record count, block bootstrap, pulse widths by class, 660 degraded in cold caps only, M1 without the T1 = T2 models)
+bash code/run_v7.sh variants       # sensitivity variants, fit-window tests and mismatch recovery tests (Supplementary Table 1);
+                                   #   calls recovery_mismatch.sh, recovery_narrow.sh, sensitivity_timing_grid.sh, sensitivity_cold_layer.sh,
+                                   #   sensitivity_cold_caps.sh and sensitivity_m1_grid.sh, then writes sensitivity_v7.csv (also: bash code/make_table.sh)
 bash code/run_v7.sh pp             # PP calibration stacks and filter (Fig. 2f)
 bash code/run_v7.sh picks          # arrival picks (Supplementary Figs. 1, 2)
 bash code/run_v7.sh export         # v7_SS<r>_results.csv and v7_SS<r>_fields.csv
@@ -90,6 +102,20 @@ bash code/run_v7.sh export         # v7_SS<r>_results.csv and v7_SS<r>_fields.cs
 `bash code/run_v7.sh all` runs steps 3–4 for every radius in order (several hours; resumable).
 
 The inversion script `invert_bins2.py` takes, for one radius, the observed stacks, the record lists, the library files (`--lib`), the mechanism filters (`--mech`), the noise covariance (`--corr-noise`) and writes one JSON per cap with the log-evidence of each class, the Bayes factors, posterior means and the best model. Options used in the paper: `--noise-fit` (per-cap σ inflation), `--marginal` (marginalised A and τ), `--synthetic <model> --amp 0.6 --noise 0.004` (recovery tests), `--dT-prior`, `--no-geometry`, `--exclude`, `--window` (sensitivity variants), `--noise-obs`, `--syn-660`, `--syn-410`, `--syn-410-narrow`, `--syn-660-narrow`, `--syn-410-amp`, `--syn-660-amp` (recovery tests at the observed noise level and with a mismatched discontinuity), `--t2min` (lower-layer temperature floor), `--clapeyron` (660 depth moving with the lower-layer temperature), `--fmax` (basalt-fraction range), `--syn-caps` (perturbation restricted to a list of caps) and `--no-equal-t` (M1 without the T1 = T2 models).
+
+The sensitivity tests of Supplementary Table 1 are grouped by script (all run from `mtzsyn/` after `invert 10`):
+
+| script | Supplementary Table 1 rows | Methods section |
+| --- | --- | --- |
+| `run_v7.sh variants` (inline) | 2–15 | Noise model, threshold, prior and grid; Sensitivity to the fit window |
+| `recovery_mismatch.sh`, `recovery_narrow.sh` | 16–23 | Discontinuity mismatch |
+| `sensitivity_timing_grid.sh` | 24–32 | Timing; Noise model (matched grids); Discontinuity mismatch (amplitude) |
+| `sensitivity_cold_layer.sh` | 33–37 | Test of a cold lower layer; Discontinuity mismatch (combined); Fit quality; Comparison with other models |
+| `sensitivity_cold_caps.sh` | 38–39 | 660 topography within a cap |
+| `sensitivity_m1_grid.sh` | 40 | Model classes |
+| `recovery_obsnoise.sh` | — | Recovery Tests (noise at each cap's own level) |
+
+Helper analyses called by these scripts: `misfit_by_window.py` (where the M2 improvement sits), `pulse_widths.py` and `pulse_by_class.py` (observed vs synthetic pulse widths), `amp_ratio.py` (660/410 amplitude residuals), `chi2_by_quartile.py` (fit quality by record count), `cold_m1.py` and `cold_caps.py` (cold lower layer), `block_bootstrap.py` (correlation intervals), `region_overlap.py` (regions that survive a variant), `compare_runs.py` (one table row per variant).
 
 ### 5. Figures
 
@@ -132,6 +158,6 @@ The supplementary figures were renumbered after the scripts were written; the sc
 
 If you use this code or the result tables, please cite the paper:
 
-Costa de Lima, T., Waszek, L., Tkalčić, H., Ballmer, M. D. & Tauzin, B. A regionally basalt-enriched lower transition zone from SS precursor waveforms. Preprint (2026), in review. [DOI to be added]
+Costa de Lima, T., Waszek, L., Tkalčić, H., Ballmer, M. D. & Tauzin, B. Basalt enrichment with depth in a regionally layered mantle transition zone from SS precursors. Preprint (2026), in review. [DOI to be added]
 
 and this repository (see `CITATION.cff`; GitHub's "Cite this repository" button gives BibTeX). The code is released under the MIT License. The data set, the model library and the per-cap results will be deposited at Zenodo on publication.

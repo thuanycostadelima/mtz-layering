@@ -1,7 +1,9 @@
 #!/bin/bash
-# Fourth round of tests: a cold lower layer in the thermal class (T2 floor lowered to 1300 K, 660 moved with the lower-layer
-# temperature), combined 410/660 amplitude mismatch, chi2/N of every class by record count, amplitude-ratio residuals,
-# block-bootstrap correlations and the regions that survive without the 660.
+# Sensitivity tests, part 1 (Supplementary Table 1 rows 33-37; Methods, Test of a cold lower layer, Discontinuity mismatch,
+# Fit quality, Comparison with other models): a cold lower layer in the thermal class (T2 floor lowered to 1300 K; 660 moved
+# with the lower-layer temperature), the combined 410/660 amplitude mismatch, chi2/N of every class by record count,
+# amplitude-ratio residuals, block-bootstrap correlations and the regions that survive without the 660.
+# Run from mtzsyn/ after run_v7.sh invert 10 and run_v7.sh variants.
 set -e
 CODE=$(cd "$(dirname "$0")" && pwd)
 X=crosssections_2024_SNR/SS/10deg_caps; I=crosssections_2024_SNR/SSinputs/10deg_caps

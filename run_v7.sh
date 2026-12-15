@@ -96,10 +96,10 @@ variants() {
   run inv_v7_win520   --mech mech_filters_SS10_v7.npz   $COMMON $V7 --window -225 -185
   bash $CODE/recovery_mismatch.sh                                                           # recovery against a mismatched 410 or 660
   bash $CODE/recovery_narrow.sh                                                             # the reverse: 410/660 narrower than the library
-  bash $CODE/round3.sh                                                                      # 660 timing, amplitude mismatch, matched grids, R(k), auto-picked records
-  bash $CODE/round4.sh                                                                      # cold lower layer, Clapeyron 660, combined amplitude mismatch, chi2 by record count, block bootstrap
-  bash $CODE/round5.sh                                                                      # 410/660 widths by class and temperature, 660 degraded in the cold caps only, basalt-fraction prior
-  bash $CODE/round6.sh                                                                      # M1 without the T1 = T2 models (--no-equal-t)
+  bash $CODE/sensitivity_timing_grid.sh                                                     # 660 timing, amplitude mismatch, matched grids, R(k), auto-picked records
+  bash $CODE/sensitivity_cold_layer.sh                                                      # cold lower layer, Clapeyron 660, combined amplitude mismatch, chi2 by record count, block bootstrap
+  bash $CODE/sensitivity_cold_caps.sh                                                       # 410/660 widths by class and temperature, 660 degraded in the cold caps only, basalt-fraction prior
+  bash $CODE/sensitivity_m1_grid.sh                                                         # M1 without the T1 = T2 models (--no-equal-t)
   python $CODE/compare_runs.py inv_v7_SS10 \
     "optimised (profile) A,τ instead of marginal=inv_v7_profile" \
     "independent-sample likelihood, bootstrap σ=inv_v7_pre_SS10" \

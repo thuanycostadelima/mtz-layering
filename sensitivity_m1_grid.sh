@@ -1,5 +1,6 @@
 #!/bin/bash
-# Sixth round: the M1 class without the T1 = T2 models (uniform profiles joined to themselves at 523 km).
+# Sensitivity tests, part 3 (Supplementary Table 1 row 40; Methods, Model classes): the M1 class without the 48 models
+# with T1 = T2 (uniform profiles joined to themselves at 523 km). Run from mtzsyn/ after run_v7.sh invert 10.
 set -e
 CODE=$(cd "$(dirname "$0")" && pwd)
 X=crosssections_2024_SNR/SS/10deg_caps; I=crosssections_2024_SNR/SSinputs/10deg_caps

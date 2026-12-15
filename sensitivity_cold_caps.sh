@@ -1,7 +1,8 @@
 #!/bin/bash
-# Fifth round: 410/660 widths, amplitudes and scatter by class and temperature; a temperature-tracking 660 perturbation
-# (broadened and weakened 660 in the coldest half of the caps only); the basalt-fraction prior (f <= 0.4; uniform models
-# up to f = 1.0); time shifts at the bound.
+# Sensitivity tests, part 2 (Supplementary Table 1 rows 38-39; Methods, 660 topography within a cap): 410/660 pulse widths,
+# amplitudes and scatter by class and temperature; a temperature-tracking 660 perturbation (660 broadened and weakened in
+# the coldest half of the caps only); the basalt-fraction range (f <= 0.4; uniform models up to f = 1.0); time shifts at
+# the bound. Run from mtzsyn/ after sensitivity_cold_layer.sh.
 set -e
 CODE=$(cd "$(dirname "$0")" && pwd)
 X=crosssections_2024_SNR/SS/10deg_caps; I=crosssections_2024_SNR/SSinputs/10deg_caps
