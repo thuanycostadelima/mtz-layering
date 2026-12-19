@@ -26,5 +26,7 @@ preferred-citation:
     - family-names: Tauzin
       given-names: Benoit
   year: 2026
-  journal: "preprint (in review)"
-  notes: "Preprint DOI to be added."
+  journal: "EarthArXiv (preprint)"
+  doi: 10.31223/X5RV64
+  url: "https://doi.org/10.31223/X5RV64"
+  notes: "Non-peer-reviewed preprint, posted 17 December 2026; manuscript under review."

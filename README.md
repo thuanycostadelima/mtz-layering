@@ -158,6 +158,6 @@ The supplementary figures were renumbered after the scripts were written; the sc
 
 If you use this code or the result tables, please cite the paper:
 
-Costa de Lima, T., Waszek, L., Tkalčić, H., Ballmer, M. D. & Tauzin, B. Basalt enrichment with depth in a regionally layered mantle transition zone from SS precursors. Preprint (2026), in review. [DOI to be added]
+Costa de Lima, T., Waszek, L., Tkalčić, H., Ballmer, M. D. & Tauzin, B. Basalt enrichment with depth in a regionally layered mantle transition zone from SS precursors. EarthArXiv preprint (2026), https://doi.org/10.31223/X5RV64 (under review).
 
 and this repository (see `CITATION.cff`; GitHub's "Cite this repository" button gives BibTeX). The code is released under the MIT License. The data set, the model library and the per-cap results will be deposited at Zenodo on publication.
